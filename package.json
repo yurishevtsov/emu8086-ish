@@ -1,0 +1,13 @@
+{
+  "name": "emu8086-ish-root",
+  "private": true,
+  "workspaces": ["packages/*", "app"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "npm test -w emu8086-ish",
+    "build": "npm run build -w emu8086-ish && npm run build -w app",
+    "dev": "npm run dev -w app",
+    "lint": "npm run lint -w app",
+    "typecheck": "npm run typecheck -w emu8086-ish && npm run typecheck -w app"
+  }
+}
