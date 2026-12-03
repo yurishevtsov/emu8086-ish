@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- emu8086-ish: a DIP chip with "86" on the die. Amber on dark slate, like the app. -->
+  <rect width="64" height="64" rx="12" fill="#070b16"/>
+  <g stroke="#fbbf24" stroke-width="4" stroke-linecap="round">
+    <path d="M14 20H6M14 32H6M14 44H6M58 20h-8M58 32h-8M58 44h-8"/>
+  </g>
+  <rect x="14" y="10" width="36" height="44" rx="5" fill="#0b0f14" stroke="#fbbf24" stroke-width="4"/>
+  <text x="32" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="800" fill="#fbbf24">86</text>
+</svg>
