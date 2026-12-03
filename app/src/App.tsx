@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LangToggle, useT } from "./i18n";
 import { Console } from "./components/Console";
 import { Controls } from "./components/Controls";
+import { Dock } from "./components/Dock";
 import { Editor } from "./components/Editor";
 import { Flags } from "./components/Flags";
 import { Listing } from "./components/Listing";
@@ -167,6 +168,7 @@ export default function App() {
           </div>
         </div>
       </div>
+      <Dock running={emu.running} onAssemble={() => void emu.assemble()} onStep={emu.step} onRun={emu.run} onPause={emu.pause} onReset={emu.reset} />
       <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   );
