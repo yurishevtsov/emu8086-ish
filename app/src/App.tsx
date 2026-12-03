@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { LangToggle, useT } from "./i18n";
 import { Console } from "./components/Console";
 import { Controls } from "./components/Controls";
@@ -6,7 +6,10 @@ import { Editor } from "./components/Editor";
 import { Flags } from "./components/Flags";
 import { Listing } from "./components/Listing";
 import { MemoryView } from "./components/MemoryView";
-import { Registers, type RegMode } from "./components/Registers";
+import { Registers } from "./components/Registers";
+import { SettingsDialog } from "./components/SettingsDialog";
+import { StarNudge } from "./components/StarNudge";
+import { useSettings } from "./settings";
 import { StackView } from "./components/StackView";
 import { Watch } from "./components/Watch";
 import { useEmulator } from "./components/useEmulator";
@@ -25,7 +28,13 @@ function typingTarget(el: Element | null): boolean {
 export default function App() {
   const t = useT();
   const emu = useEmulator();
-  const [regMode, setRegMode] = useState<RegMode>("hex");
+  const [settings] = useSettings();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [nudging, setNudging] = useState(false);
+  const onNudge = useCallback((v: boolean) => setNudging(v), []);
+  useEffect(() => {
+    document.documentElement.dataset.fontSize = settings.fontSize;
+  }, [settings.fontSize]);
   const caretLineRef = useRef(1);
 
   // F10 step over, F11 step, F5 run/pause, F8 run to cursor, Escape pause.
@@ -68,7 +77,7 @@ export default function App() {
   const jumpTo = emu.status.kind === "error" && emu.status.line !== null ? { line: emu.status.line, tick: emu.errorTick } : null;
 
   return (
-    <div className="em-page">
+    <div className="em-page" data-flash={settings.flash ? "on" : "off"}>
       <header className="em-head">
         <div>
           <h1>{t("Emulador 8086", "8086 emulator")}</h1>
@@ -76,9 +85,15 @@ export default function App() {
         </div>
         <div className="em-head-links">
           <LangToggle />
-          <a href={REPO_URL} className="em-back" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
+          <button type="button" className="em-gear" onClick={() => setSettingsOpen(true)} title={t("Ajustes", "Settings")} aria-label={t("Ajustes", "Settings")}>
+            ⚙
+          </button>
+          <span className="em-repo">
+            <a href={REPO_URL} className={`em-back${nudging ? " em-back-pop" : ""}`} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <StarNudge repoUrl={REPO_URL} onOpen={onNudge} />
+          </span>
         </div>
       </header>
 
@@ -136,11 +151,13 @@ export default function App() {
             <Console io={emu.io} version={emu.version} waiting={emu.waiting} focusTick={emu.focusTick} onKey={emu.pushKey} />
           </div>
           <div className="em-o4">
-            <Registers regs={emu.regs} changed={emu.changed} version={emu.version} mode={regMode} onMode={setRegMode} />
+            <Registers regs={emu.regs} changed={emu.changed} version={emu.version} />
           </div>
           <div className="em-o5">
             <Flags flags={emu.regs.flags} changed={emu.changed.has("flags")} version={emu.version} onToggle={emu.toggleFlag} />
-            <InstructionCard nextText={emu.flagsInfo.nextText || null} lastText={emu.flagsInfo.lastText || null} prevFlags={emu.flagsInfo.prevFlags} flags={emu.flagsInfo.flags} />
+            {settings.instructionCard && (
+              <InstructionCard nextText={emu.flagsInfo.nextText || null} lastText={emu.flagsInfo.lastText || null} prevFlags={emu.flagsInfo.prevFlags} flags={emu.flagsInfo.flags} />
+            )}
           </div>
           <div className="em-o6">
             <StackView cpu={emu.cpu} />
@@ -150,6 +167,7 @@ export default function App() {
           </div>
         </div>
       </div>
+      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   );
 }
