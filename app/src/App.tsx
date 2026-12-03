@@ -99,7 +99,27 @@ export default function App() {
 
       <div className="em-grid">
         <div className="em-col">
-          <section className="em-panel em-o1" aria-label={t("Editor", "Editor")}>
+          <section className="em-panel em-o1" aria-label={t("Controles", "Controls")}>
+            <Controls
+              status={emu.status}
+              running={emu.running}
+              dirty={emu.dirty}
+              speed={emu.speed}
+              onSpeed={emu.setSpeed}
+              nextInstr={emu.nextInstr}
+              historyLength={emu.historyLength}
+              onAssemble={() => void emu.assemble()}
+              onStep={emu.step}
+              onStepBack={emu.stepBack}
+              onStepOver={emu.stepOver}
+              onRunToCursor={() => emu.runToCursor(caretLineRef.current)}
+              onRun={emu.run}
+              onPause={emu.pause}
+              onReset={emu.reset}
+              onExample={emu.loadExample}
+            />
+          </section>
+          <section className="em-panel em-o2" aria-label={t("Editor", "Editor")}>
             <div className="em-panel-head">
               <h2>{t("Fuente", "Source")}</h2>
               <span className="em-muted">{t("clic en un número de línea = punto de parada", "click a line number = breakpoint")}</span>
@@ -127,26 +147,6 @@ export default function App() {
         </div>
 
         <div className="em-col">
-          <section className="em-panel em-o2" aria-label={t("Controles", "Controls")}>
-            <Controls
-              status={emu.status}
-              running={emu.running}
-              dirty={emu.dirty}
-              speed={emu.speed}
-              onSpeed={emu.setSpeed}
-              nextInstr={emu.nextInstr}
-              historyLength={emu.historyLength}
-              onAssemble={() => void emu.assemble()}
-              onStep={emu.step}
-              onStepBack={emu.stepBack}
-              onStepOver={emu.stepOver}
-              onRunToCursor={() => emu.runToCursor(caretLineRef.current)}
-              onRun={emu.run}
-              onPause={emu.pause}
-              onReset={emu.reset}
-              onExample={emu.loadExample}
-            />
-          </section>
           <div className="em-o3">
             <Console io={emu.io} version={emu.version} waiting={emu.waiting} focusTick={emu.focusTick} onKey={emu.pushKey} />
           </div>
