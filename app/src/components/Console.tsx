@@ -11,13 +11,25 @@ interface Props {
   onKey: (code: number) => void;
 }
 
-export function Console({ io, waiting, focusTick, onKey }: Props) {
+export function Console({ io, version, waiting, focusTick, onKey }: Props) {
   const t = useT();
   const preRef = useRef<HTMLPreElement>(null);
 
   useEffect(() => {
     if (focusTick > 0) preRef.current?.focus({ preventScroll: true });
   }, [focusTick]);
+
+  // The screen is shorter than 25 rows by default: keep the cursor row in view.
+  const { cursor } = io.screen;
+  useEffect(() => {
+    const pre = preRef.current;
+    const cur = pre?.querySelector<HTMLElement>(".em-cursor");
+    if (!pre || !cur) return;
+    const top = cur.offsetTop;
+    const bottom = top + cur.offsetHeight;
+    if (top < pre.scrollTop) pre.scrollTop = top;
+    else if (bottom > pre.scrollTop + pre.clientHeight) pre.scrollTop = bottom - pre.clientHeight;
+  }, [version, cursor.row]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLPreElement>) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -33,7 +45,7 @@ export function Console({ io, waiting, focusTick, onKey }: Props) {
     onKey(code);
   };
 
-  const { chars, cursor } = io.screen;
+  const { chars } = io.screen;
   const rows: React.ReactNode[] = [];
   for (let r = 0; r < ROWS; r++) {
     let line = "";

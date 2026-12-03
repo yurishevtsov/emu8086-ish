@@ -156,3 +156,32 @@ html[data-font-size="large"] { font-size: 21px; }
   .em-nudge { position: fixed; top: auto; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: max(1rem, env(safe-area-inset-bottom, 0px)); left: max(1rem, env(safe-area-inset-left, 0px)); width: auto; z-index: 50; }
   .em-nudge::before { display: none; }
 }
+
+/* stack, memory, listing (tables and dumps) */
+.em-table { width: 100%; border-collapse: collapse; }
+.em-table td { padding: 0.1rem 0.5rem 0.1rem 0; white-space: pre; vertical-align: top; }
+.em-top td { color: var(--em-amber); }
+.em-mem-ctl { display: flex; align-items: center; gap: 0.3rem; }
+.em-mem-ctl input { font: inherit; width: 7.5rem; padding: 0.15rem 0.4rem; border: 1px solid #475569; border-radius: 4px; background: var(--em-deep); color: #e2e8f0; }
+.em-mem-ctl input[aria-invalid="true"] { border-color: #ef4444; }
+.em-dump { margin: 0; font-size: 12px; line-height: 1.5; overflow: auto; }
+.em-byte-cur { color: var(--em-amber); font-weight: 700; }
+.em-ascii { color: #94a3b8; }
+.em-listing-box { max-height: 20rem; overflow: auto; }
+.em-listing .em-cur td { background: rgba(245, 158, 11, 0.14); color: var(--em-amber); }
+.em-bytes { min-width: 7rem; color: #94a3b8; }
+.em-src { white-space: pre; }
+
+/* console: 80x25, scaled so 80 columns fit the panel width; shows ~10 rows and scrolls to the cursor, drag the corner for more */
+.em-screen { position: relative; margin: 0; padding: 0.5rem; height: calc(10 * 1.25em + 1rem + 2px); border: 1px solid var(--em-line); border-radius: 4px; background: #000; color: #c8c8c8; font-family: var(--em-mono); font-size: clamp(7px, calc((100vw - 3.75rem) / 49), 13px); line-height: 1.25; white-space: pre; overflow: auto; outline: none; cursor: text; }
+@media (min-width: 960px) { .em-screen { font-size: clamp(7px, calc((50vw - 4rem) / 49), 13px); } }
+.em-screen:focus { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25); }
+.em-screen-wait { border-color: #f59e0b; }
+.em-cursor { background: #c8c8c8; color: #000; }
+.em-cursor-blink { animation: em-blink 1s steps(1, end) infinite; }
+@keyframes em-blink { 50% { background: transparent; color: #c8c8c8; } }
+@media (prefers-reduced-motion: reduce) { .em-reg.em-flash, .em-flag-row.em-flash, .em-cursor-blink { animation: none; } }
+
+/* resizable heights: drag the bottom-right corner of the editor, console, listing and memory dump */
+.em-editor-box, .em-screen, .em-listing-box, .em-dump { resize: vertical; min-height: 3rem; }
+.em-listing-box { height: auto; }
