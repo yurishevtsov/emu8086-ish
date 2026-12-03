@@ -185,3 +185,18 @@ html[data-font-size="large"] { font-size: 21px; }
 /* resizable heights: drag the bottom-right corner of the editor, console, listing and memory dump */
 .em-editor-box, .em-screen, .em-listing-box, .em-dump { resize: vertical; min-height: 3rem; }
 .em-listing-box { height: auto; }
+
+/* phone (< 960px): the desktop layout above is untouched. Compact controls, shorter editor,
+   a fixed bottom dock with the core buttons, and 16px inputs so iOS does not zoom on focus. */
+.em-dock { display: none; }
+@media (max-width: 959px) {
+  .em-page { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+  .em-controls .em-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+  .em-editor-box { height: 16rem; }
+  .em-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; padding: 0.5rem max(0.75rem, env(safe-area-inset-right, 0px)) calc(0.5rem + env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px)); background: rgba(11, 15, 20, 0.94); border-top: 1px solid var(--em-line); backdrop-filter: blur(6px); }
+  .em-dock .em-btn { padding: 0.55rem 0.1rem; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 600px) {
+  .em-editor-box, .em-mem-ctl input, .em-examples select { font-size: 16px; }
+  .em-nudge { bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+}
